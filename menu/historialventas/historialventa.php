@@ -108,17 +108,16 @@ $total_ventas_registradas = count($ventas_unicas);
         <input type="hidden" name="modulo" value="historial">
         <div class="row g-3 align-items-end">
             <div class="col-md-3">
-                <label class="form-label small text-muted mb-1">Desde</label>
-                <input type="date" name="desde" class="form-control form-control-sm" value="<?php echo htmlspecialchars($fecha_desde, ENT_QUOTES, 'UTF-8'); ?>">
-            </div>
-            <div class="col-md-3">
-                <label class="form-label small text-muted mb-1">Hasta</label>
-                <input type="date" name="hasta" class="form-control form-control-sm" value="<?php echo htmlspecialchars($fecha_hasta, ENT_QUOTES, 'UTF-8'); ?>">
-            </div>
-            <div class="col-md-4">
-                <label class="form-label small text-muted mb-1">Categoría</label>
-                <select name="categoria" class="form-select form-select-sm">
-                    <option value="">Todas las categorías</option>
+    <label for="filtro_desde" class="form-label small text-muted mb-1">Desde</label>
+    <input type="date" id="filtro_desde" name="desde" class="form-control form-control-sm" value="<?php echo htmlspecialchars($fecha_desde, ENT_QUOTES, 'UTF-8'); ?>">
+</div>
+<div class="col-md-3">
+    <label for="filtro_hasta" class="form-label small text-muted mb-1">Hasta</label>
+    <input type="date" id="filtro_hasta" name="hasta" class="form-control form-control-sm" value="<?php echo htmlspecialchars($fecha_hasta, ENT_QUOTES, 'UTF-8'); ?>">
+</div>
+<div class="col-md-4">
+    <label for="filtro_categoria" class="form-label small text-muted mb-1">Categoría</label>
+    <select id="filtro_categoria" name="categoria" class="form-select form-select-sm">
                     <?php foreach ($categorias_disp as $cat): ?>
                         <option value="<?php echo htmlspecialchars((string)$cat['id'], ENT_QUOTES, 'UTF-8'); ?>" <?php echo ($cat_filtro === (string)$cat['id']) ? 'selected' : ''; ?>>
                             <?php echo htmlspecialchars((string)$cat['nombre'], ENT_QUOTES, 'UTF-8'); ?>
