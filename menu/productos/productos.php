@@ -334,10 +334,11 @@ foreach ($lista_proveedores as $pr) $map_prov[(string)$pr['id']] = (string)$pr['
             <small class="text-muted">Total de productos: <strong><?php echo count($productos); ?></strong> (haz clic en <strong>Editar</strong> para completar descripción, categoría o proveedor)</small>
         </div>
         <form method="GET" action="menuinicio.php" class="d-flex gap-2">
-            <input type="hidden" name="modulo" value="productos">
-            <input type="text" name="buscar_prod" class="form-control form-control-sm" placeholder="Buscar código, nombre o desc..." value="<?php echo htmlspecialchars($buscar_prod, ENT_QUOTES, 'UTF-8'); ?>">
-            <button type="submit" class="btn btn-sm btn-secondary">Filtrar</button>
-        </form>
+    <input type="hidden" name="modulo" value="productos">
+    <label for="buscar_prod" class="visually-hidden">Buscar producto</label>
+    <input type="text" id="buscar_prod" name="buscar_prod" class="form-control form-control-sm" placeholder="Buscar código, nombre o desc..." value="<?php echo htmlspecialchars($buscar_prod, ENT_QUOTES, 'UTF-8'); ?>">
+    <button type="submit" class="btn btn-sm btn-secondary">Filtrar</button>
+</form>
     </div>
 
     <div class="table-responsive" style="max-height: 320px; overflow-y: auto; border: 1px solid #dee2e6; border-radius: 4px;">
