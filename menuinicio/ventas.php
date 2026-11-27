@@ -7,14 +7,14 @@
     <!-- Controles de Tarifa y Buscador -->
     <div class="row g-2 mb-3 align-items-center">
         <div class="col-md-4">
-            <label class="form-label small fw-bold text-muted m-0">Tipo de Tarifa:</label>
+            <label for="tipo_cliente" class="form-label small fw-bold text-muted m-0">Tipo de Tarifa:</label>
             <select id="tipo_cliente" class="form-select form-select-sm" onchange="evaluarDescuento()">
                 <option value="general">Público general</option>
                 <option value="frecuente">Cliente Frecuente (10% Desc.)</option>
             </select>
             
             <div id="contenedor_clientes" class="mt-2 d-none">
-                <label class="form-label small fw-bold text-primary m-0">Seleccionar Cliente Frecuente:</label>
+                <label for="lista_clientes" class="form-label small fw-bold text-primary m-0">Seleccionar Cliente Frecuente:</label>
                 <select id="lista_clientes" class="form-select form-select-sm" size="4" style="max-height: 95px; overflow-y: auto;">
                     <?php
                     $q_clientes = $conexion->query("SELECT * FROM cliente");
@@ -29,7 +29,7 @@
         </div>
 
        <div class="col-md-5">
-    <label class="form-label small fw-bold text-muted m-0">Buscar Código o Nombre de Producto:</label>
+    <label for="codigo_prod" class="form-label small fw-bold text-muted m-0">Buscar Código o Nombre de Producto:</label>
     <div class="input-group input-group-sm">
         <input type="text" id="codigo_prod" class="form-control" placeholder="Ej. PIN-01, CAL, Thiner" onkeydown="if(event.key === 'Enter'){ buscarProductoBD(); }">
         <button class="btn btn-primary" type="button" onclick="buscarProductoBD()">🔍 Buscar</button>
@@ -105,7 +105,7 @@
     <!-- Pie de Cobro -->
     <div class="d-flex justify-content-between align-items-center p-3 bg-light rounded border">
         <div class="d-flex align-items-center gap-2">
-            <label class="small fw-bold text-dark m-0">Método de pago:</label>
+            <label for="metodo_pago" class="small fw-bold text-dark m-0">Método de pago:</label>
             <select id="metodo_pago" class="form-select form-select-sm w-auto">
                 <option value="Efectivo">Efectivo</option>
                 <option value="Tarjetas bancarias">Tarjetas bancarias</option>
@@ -135,6 +135,7 @@
                 <div class="mb-2 row align-items-center">
                     <div class="col-4 small fw-bold text-muted">Precio lista:</div>
                     <div class="col-8">
+                        <label for="modal_lbl_tarifa" class="visually-hidden">Precio lista</label>
                         <input type="text" id="modal_lbl_tarifa" class="form-control form-control-sm bg-white" readonly value="Público general">
                     </div>
                 </div>
